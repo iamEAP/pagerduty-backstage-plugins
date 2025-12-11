@@ -14,11 +14,6 @@
  * limitations under the License.
  */
 
-import {
-  PagerDutyAccountConfig,
-  PagerDutyOAuthConfig,
-} from '@pagerduty/backstage-plugin-common';
-
 export interface Config {
   /**
    * Configuration for the PagerDuty plugin
@@ -42,13 +37,31 @@ export interface Config {
     apiToken?: string;
     /**
      * Optional PagerDuty Scoped OAuth Token used in API calls from the backend component.
-     * @deepVisibility secret
      */
-    oauth?: PagerDutyOAuthConfig;
+    oauth?: {
+      clientId: string;
+      /** @visibility secret */
+      clientSecret: string;
+      region?: string;
+      subDomain: string;
+    };
     /**
      * Optional PagerDuty multi-account configuration
-     * @deepVisibility secret
      */
-    accounts?: PagerDutyAccountConfig[];
+    accounts?: Array<{
+      id: string;
+      isDefault?: boolean;
+      eventsBaseUrl?: string;
+      apiBaseUrl?: string;
+      /** @visibility secret */
+      apiToken?: string;
+      oauth?: {
+        clientId: string;
+        /** @visibility secret */
+        clientSecret: string;
+        region?: string;
+        subDomain: string;
+      };
+    }>;
   };
 }
